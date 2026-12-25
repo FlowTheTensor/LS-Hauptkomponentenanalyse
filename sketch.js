@@ -3,9 +3,10 @@
 // =============================================================================
 //  Dateien
 //    basis.js       gemeinsame Grundlage (Layout, Farben, Kopfzeile, UI-Helfer)
-//    themen.js      die fünf Themen der Leiste
+//    themen.js      die sechs Themen der Leiste
 //    mathe.js       Messdaten, Kovarianz, Eigenvektoren (ohne p5)
 //    bausteine.js   Texte, Pfeile, Achsen, Kamera
+//    kreis.js       Thema 1: von der Ellipse zum Kreis
 //    ui.js          Knöpfe, Regler, Auswahllisten
 //    sketch.js      Ablauf, Themen zeichnen, Erklärungen (diese Datei)
 //
@@ -21,7 +22,7 @@ const APP_TITEL = "Hauptkomponentenanalyse (PCA)";
 // -----------------------------------------------------------------------------
 // Zustand
 // -----------------------------------------------------------------------------
-let thema = "achse";
+let thema = "kreis";
 let laeuft = false; // jede Bewegung wird bewusst gestartet
 let zieht = null;
 
@@ -94,6 +95,7 @@ function draw() {
 }
 
 const STATUS = {
+  kreis: "Mit „Weiter“ oder einem Klick auf die kleinen Bilder durch die fünf Schritte · die Ellipse lässt sich unten rechts verändern",
   achse: "Achse mit der Maus oder dem Regler drehen · Ziel: möglichst viel Streuung auf der Achse behalten",
   rechnen: "Mit „Weiter“ durch die sechs Schritte · alle Zahlen lassen sich auf Papier nachrechnen",
   einheiten: "Einheit wählen und beobachten, wohin sich die Hauptachse dreht · beide Achsen haben denselben Maßstab",
@@ -108,7 +110,9 @@ function logik(dt) {
   if (!laeuft) {
     return;
   }
-  if (thema === "achse") {
+  if (thema === "kreis") {
+    kreisLogik(dt);
+  } else if (thema === "achse") {
     const best = DATEN[datensatz].best;
     suchT += dt / (suchT < 1 ? 7 : 2);
     if (suchT < 1) {
@@ -179,7 +183,9 @@ function themaWechseln(id) {
 
 function vonVorne() {
   laeuft = false;
-  if (thema === "achse") {
+  if (thema === "kreis") {
+    kreisVonVorne();
+  } else if (thema === "achse") {
     winkel = 0;
     besucht.fill(false);
     besucht[0] = true;
@@ -214,7 +220,13 @@ function laufUmschalten() {
     sucheStarten();
     return;
   }
-  if (thema === "rechnen") {
+  if (thema === "kreis") {
+    if (kreisFertig()) {
+      kreisVonVorne();
+    }
+    kreisEinzeln = false;
+    kreisPause = 2.5;
+  } else if (thema === "rechnen") {
     if (rechS === RECHENSCHRITTE.length - 1 && rechT >= 1) {
       vonVorne();
     }
@@ -235,7 +247,13 @@ function laufUmschalten() {
 }
 
 function einzelSchritt() {
-  if (thema === "rechnen" && rechS < RECHENSCHRITTE.length - 1) {
+  if (thema === "kreis") {
+    if (kreisS < KREIS_SCHRITTE.length - 1) {
+      kreisZu(kreisS + 1);
+    } else {
+      kreisT = 1;
+    }
+  } else if (thema === "rechnen" && rechS < RECHENSCHRITTE.length - 1) {
     rechneZu(rechS + 1);
   } else if (thema === "rechnen") {
     rechT = 1;
@@ -353,7 +371,7 @@ function achsenMarke(e, m, u, text, farbe, tiefer) {
 }
 
 // =============================================================================
-// Thema 1: Achse drehen
+// Thema 2: Achse drehen
 // =============================================================================
 const P_WOLKE = { x: 24, y: 84, w: 740, h: 800, titel: "Messungen und Achse" };
 const P_STAPEL = { x: 780, y: 84, w: 796, h: 270, titel: "Die Achse waagrecht hingelegt: aus zwei Zahlen wird eine" };
@@ -500,7 +518,7 @@ function zeichneWinkelKurve(d, anteil) {
 }
 
 // =============================================================================
-// Thema 2: Rechenweg
+// Thema 3: Rechenweg
 // =============================================================================
 const P_RBILD = { x: 24, y: 84, w: 700, h: 640, titel: "" };
 const P_RWAHL = { x: 24, y: 740, w: 700, h: 144, titel: "Sechs Schritte" };
@@ -788,7 +806,7 @@ function zeichneRechenText() {
 }
 
 // =============================================================================
-// Thema 3: Einheiten
+// Thema 4: Einheiten
 // =============================================================================
 const P_EBILD = { x: 24, y: 84, w: 740, h: 800, titel: "Dieselben 120 Messungen" };
 const P_EWAHL = { x: 780, y: 84, w: 796, h: 254, titel: "In welcher Einheit wird gerechnet?" };
@@ -863,7 +881,7 @@ function zeichneEinheiten() {
 }
 
 // =============================================================================
-// Thema 4: drei Merkmale
+// Thema 5: drei Merkmale
 // =============================================================================
 const P_D3 = { x: 24, y: 84, w: 780, h: 640, titel: "180 Messungen mit drei Merkmalen" };
 const P_DWAHL = { x: 24, y: 740, w: 780, h: 144, titel: "Wie viele Zahlen pro Messung bleiben übrig?" };
@@ -1055,7 +1073,7 @@ function zeichneDreiAnteile() {
 }
 
 // =============================================================================
-// Thema 5: Fehler erkennen
+// Thema 6: Fehler erkennen
 // =============================================================================
 const P_FBILD = { x: 24, y: 84, w: 740, h: 800, titel: "Normale Messungen und eine neue Messung" };
 const P_FURTEIL = { x: 780, y: 84, w: 796, h: 252, titel: "" };
@@ -1241,6 +1259,7 @@ function zeichneFehlerSteuerung() {
 }
 
 const THEMA_ZEICHNEN = {
+  kreis: zeichneKreis,
   achse: zeichneAchse,
   rechnen: zeichneRechnen,
   einheiten: zeichneEinheiten,
@@ -1257,7 +1276,12 @@ function mousePressed(ev) {
   }
   const mx = mausX();
   const my = mausY();
-  if (thema === "achse") {
+  if (thema === "kreis") {
+    const i = kreisFelder().findIndex((r) => innen(r, mx, my));
+    if (i >= 0) {
+      kreisZu(i);
+    }
+  } else if (thema === "achse") {
     zieht = innen(R_WOLKE, mx, my) ? "achse" : innen(R_KURVE, mx, my) ? "kurve" : null;
   } else if (thema === "drei") {
     zieht = innen(P_D3, mx, my) ? "dreh" : null;

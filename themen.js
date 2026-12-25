@@ -1,9 +1,13 @@
 // =============================================================================
-//  themen.js – die fünf Themen in der roten Leiste
+//  themen.js – die sechs Themen in der roten Leiste
 // =============================================================================
 const LEISTEN_TITEL = "Thema";
 
 const SZENARIEN = {
+  kreis: {
+    name: "Ellipse zum Kreis",
+    untertitel: "Verschieben, Eigenvektoren bestimmen, drehen, skalieren: Was die Hauptkomponentenanalyse mit den Daten macht",
+  },
   achse: {
     name: "Achse drehen",
     untertitel: "Aus zwei Merkmalen wird eins: Auf welcher Achse bleibt am meisten Streuung übrig?",
@@ -26,4 +30,4 @@ const SZENARIEN = {
   },
 };
 
-let SZ = SZENARIEN.achse;
+let SZ = SZENARIEN.kreis;

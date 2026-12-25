@@ -4,7 +4,7 @@
 //  Positionen im logischen 1600×900-Raster (Helfer in basis.js).
 //  gruppe[thema] enthält die Elemente, die nur bei diesem Thema sichtbar sind.
 // =============================================================================
-const gruppe = { achse: [], rechnen: [], einheiten: [], drei: [], fehler: [] };
+const gruppe = { kreis: [], achse: [], rechnen: [], einheiten: [], drei: [], fehler: [] };
 
 function regler(von, bis, wert, schritt, x, y, w, beiAenderung) {
   const el = platziere(createSlider(von, bis, wert, schritt), x, y, w);
@@ -21,6 +21,17 @@ function erstelleUi() {
   }
   ui.lauf = knopf(1216, 12, 160, "", laufUmschalten, "kopf");
   ui.neu = knopf(1384, 12, 152, "↺ Von vorne (R)", vonVorne, "kopf");
+
+  // --- Ellipse zum Kreis ------------------------------------------------------------
+  ui.kreisWeiter = knopf(1386, 818, 172, "Weiter ▶ (→)", einzelSchritt, "primaer");
+  ui.kreisRegler = [
+    ["winkel", -80, 80, 1],
+    ["lang", 1.2, 2, 0.1],
+    ["breit", 0.3, 1, 0.1],
+  ].map(([k, von, bis, schritt], i) => regler(von, bis, ellipse[k], schritt, 798 + i * 194, 842, 168, (v) => {
+    ellipse[k] = v;
+  }));
+  gruppe.kreis.push(ui.kreisWeiter, ...ui.kreisRegler);
 
   // --- Achse drehen --------------------------------------------------------------
   ui.daten = auswahl(890, 703, 410, Object.keys(DATEN).map((k) => [DATEN[k].name, k]), datensatz, (v) => {
@@ -81,6 +92,7 @@ function aktualisiereUi() {
       }
     }
   }
+  sperre(ui.kreisWeiter, kreisFertig());
   if (Number(ui.winkel.value()) !== Math.round(winkel)) {
     ui.winkel.value(Math.round(winkel));
   }

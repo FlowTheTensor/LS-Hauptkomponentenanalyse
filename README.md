@@ -8,15 +8,28 @@ Erstellt für den Unterricht an der Jakob-Preh-Schule ([bsnes.de](https://www.bs
 
 ---
 
-## Die fünf Themen
+## Die sechs Themen
 
 | Thema | Was man macht | Kernaussage |
 |---|---|---|
-| **1 · Achse drehen** | eine Achse durch die Punktwolke drehen, bis möglichst viel Streuung übrig bleibt | diese Achse ist die 1. Hauptkomponente |
-| **2 · Rechenweg** | sechs Messungen mit runden Zahlen Schritt für Schritt nachrechnen | zentrieren, Kovarianzmatrix, Eigenvektoren, projizieren |
-| **3 · Einheiten** | dieselben Messungen in A, mA, Prozent und z-Werten | erst skalieren, dann rechnen |
-| **4 · Drei Merkmale** | eine 3D-Wolke auf zwei oder eine Hauptkomponente verkleinern | zwei reichen hier, eine ist zu wenig |
-| **5 · Fehler erkennen** | einen Lagerschaden verfolgen, Grenze einstellen, Messung selbst verschieben | die Kombination ist auffällig, bevor ein einzelner Wert es ist |
+| **1 · Ellipse zum Kreis** | eine schräge, längliche Punktwolke verschieben, drehen und skalieren; Form per Regler | Eigenvektoren geben die Achsen an, Eigenwerte die Streuung darauf |
+| **2 · Achse drehen** | eine Achse durch die Punktwolke drehen, bis möglichst viel Streuung übrig bleibt | diese Achse ist die 1. Hauptkomponente |
+| **3 · Rechenweg** | sechs Messungen mit runden Zahlen Schritt für Schritt nachrechnen | zentrieren, Kovarianzmatrix, Eigenvektoren, projizieren |
+| **4 · Einheiten** | dieselben Messungen in A, mA, Prozent und z-Werten | erst skalieren, dann rechnen |
+| **5 · Drei Merkmale** | eine 3D-Wolke auf zwei oder eine Hauptkomponente verkleinern | zwei reichen hier, eine ist zu wenig |
+| **6 · Fehler erkennen** | einen Lagerschaden verfolgen, Grenze einstellen, Messung selbst verschieben | die Kombination ist auffällig, bevor ein einzelner Wert es ist |
+
+## Von der Ellipse zum Kreis
+
+| Schritt | Was passiert | Kovarianzmatrix |
+|---|---|---|
+| 1 · Daten | schräge Ellipse irgendwo im Koordinatensystem | alle Einträge ungleich 0 |
+| 2 · Verschieben | Mittelwert abziehen | unverändert |
+| 3 · Eigenvektoren | je Achse Richtung v und Varianz λ bestimmen | C·v = λ·v |
+| 4 · Drehen | mit den Eigenvektoren malnehmen: z₁ und z₂ | λ₁ und λ₂ auf der Diagonale, sonst 0 |
+| 5 · Skalieren | jede Achse durch √λ teilen | Einheitsmatrix |
+
+Die Hauptkomponentenanalyse selbst endet nach dem Drehen: Zum Verkleinern lässt man dort z₂ weg. Das Skalieren zum Kreis heißt **Whitening** und ist ein zusätzlicher Schritt.
 
 ## Rechenweg
 
@@ -55,9 +68,10 @@ Erstellt für den Unterricht an der Jakob-Preh-Schule ([bsnes.de](https://www.bs
 |---|---|
 | `index.html`, `style.css` | Seite und Gestaltung im Corporate Design der Schule |
 | `basis.js` | gemeinsame Grundlage der KI-Lernsituationen |
-| `themen.js` | die fünf Themen |
+| `themen.js` | die sechs Themen |
 | `mathe.js` | Messdaten, Kovarianz, Eigenvektoren, ohne p5 |
 | `bausteine.js` | Texte, Pfeile, Achsen, 3D-Kamera |
+| `kreis.js` | Thema 1, von der Ellipse zum Kreis |
 | `ui.js`, `sketch.js` | Bedienelemente, Ablauf, Zeichnen, Erklärtexte |
 
 Eigene Messdaten: Eintrag in `DATEN` in `mathe.js` mit Merkmalen `x`, `y`, den Punkten `P` (in Prozent des Messbereichs) und einem Erklärtext.
